@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lourdes Senior Community Visitor Sign-In</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.10);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      text-align: center;
+    }
+    .sub {
+      text-align: center;
+      margin-bottom: 28px;
+      font-size: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      font-size: 18px;
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      border: 1px solid #999;
+      border-radius: 8px;
+      background: #fff;
+    }
+    button {
+      width: 100%;
+      margin-top: 28px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 700;
+      border: 0;
+      border-radius: 9px;
+      background: #5f259f;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: default; }
+    #thanks {
+      display: none;
+      text-align: center;
+      padding: 50px 10px;
+    }
+    #thanks h2 { font-size: 32px; margin-bottom: 12px; }
+    #thanks p { font-size: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div id="formPanel">
+        <h1>Lourdes Senior Community</h1>
+        <div class="sub">Visitor Sign-In</div>
+
+        <form id="visitorForm"
+              action="https://docs.google.com/forms/d/e/1FAIpQLScAL6gEpZ9yoqYeSwj32Iawlm6FX52XrZARQJrI4c-lPk_KPQ/formResponse"
+              method="POST"
+              target="hidden_iframe">
+
+          <label for="visitor">Visitor Name *</label>
+          <input id="visitor" name="entry.1808038294" type="text" required autocomplete="off">
+
+          <label for="resident">Resident's Name Being Visited *</label>
+          <input id="resident" name="entry.1634107826" type="text" required autocomplete="off">
+
+          <label for="reason">Reason for Visit Today *</label>
+          <select id="reason" name="entry.1090932652" required>
+            <option value="" selected disabled>Select one</option>
+            <option value="VISITING A RESIDENT">VISITING A RESIDENT</option>
+            <option value="RESIDENT APPOINTMENT / SERVICE">RESIDENT APPOINTMENT / SERVICE</option>
+            <option value="VENDOR/CONTRACTOR">VENDOR/CONTRACTOR</option>
+            <option value="FAMILY/FRIEND">FAMILY/FRIEND</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+
+          <label for="relationship">Relationship to Resident *</label>
+          <select id="relationship" name="entry.1028602471" required>
+            <option value="" selected disabled>Select one</option>
+            <option value="FAMILY MEMBER">FAMILY MEMBER</option>
+            <option value="FRIEND">FRIEND</option>
+            <option value="HEALTHCARE PROVIDER">HEALTHCARE PROVIDER</option>
+            <option value="VENDOR/CONTRATOR">VENDOR/CONTRATOR</option>
+            <option value="OTHER">OTHER</option>
+          </select>
+
+          <label for="count">Number of Visitors *</label>
+          <select id="count" name="entry.2001221423" required>
+            <option value="" selected disabled>Select one</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="GREATER THAN 3">GREATER THAN 3</option>
+          </select>
+
+          <button id="submitBtn" type="submit">Submit</button>
+        </form>
+      </div>
+
+      <div id="thanks">
+        <h2>Thank you for signing in.</h2>
+        <p>Welcome to Lourdes Senior Community.</p>
+        <p>A fresh sign-in form will appear automatically.</p>
+      </div>
+    </div>
+  </div>
+
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none"></iframe>
+
+  <script>
+    const form = document.getElementById('visitorForm');
+    const formPanel = document.getElementById('formPanel');
+    const thanks = document.getElementById('thanks');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', function () {
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        formPanel.style.display = 'none';
+        thanks.style.display = 'block';
+      }, 250);
+
+      setTimeout(() => {
+        form.reset();
+        submitBtn.disabled = false;
+        thanks.style.display = 'none';
+        formPanel.style.display = 'block';
+        window.scrollTo(0, 0);
+        document.getElementById('visitor').focus();
+      }, 5250);
+    });
+  </script>
+</body>
+</html>
